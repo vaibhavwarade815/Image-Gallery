@@ -67,3 +67,109 @@
     <div class="gallery-preview" id="gallery-preview">
 
     </div>
+
+    <script>
+        const IMAGES = [
+            {
+                url: "wheat.png",
+                title: "Wheat Farming",
+                description: "Wheat is a major food crop grown during the winter season. It is widely used to make bread and other food products."
+            },
+
+            {
+                url: "rice.png",
+                title: "Rice Farming",
+                description:" Rice is grown in water-filled fields and is a staple food in many countries, especially in India."
+            },
+
+            {
+                url: "maize.png",
+                title: "Maize Farming",
+                description: "Maize (corn) is a fast-growing crop used for both human consumption and animal feed."
+            },
+
+            {
+                url: "sugarcane.png",
+                title: "Sugarcane Farming",
+                description: "Sugarcane is used to produce sugar and jaggery. It is a long-duration crop that requires warm climate."
+            },
+
+            {
+                url: "cotton.png",
+                title: "Cotton Farming",
+                description: "Cotton is an important crop for the textile industry and is used to make clothes and fabrics."
+            },
+
+            {
+                url: "vegetable.png",
+                title: "Vegetable Farming",
+                description: "Vegetable farming includes growing crops like tomatoes, potatoes, onions, and other fresh vegetables. "
+            },
+
+            {
+                url: "organic.png",
+                title: "Organic Farming",
+                description: "Organic farming uses natural methods without chemical fertilizers or pesticides, making it eco-friendly."
+            },
+
+            {
+                url: "dairy.png",
+                title: "Dairy Farming",
+                description: "Dairy farming involves raising animals like cows and buffaloes for milk production."
+            },
+            
+        ]
+
+
+        let currentIndex = 1;
+        function showCurrentIndexImage() {
+            const imgElement = document.getElementById("mainImage");
+            const headerElement = document.getElementById("title");
+            const descriptionElement = document.getElementById("description");
+
+            const currentImage = IMAGES[currentIndex];
+
+            imgElement.src = currentImage.url;
+            headerElement.innerText = currentImage.title;
+            descriptionElement.innerText = currentImage.description;
+        }
+       
+       
+        function slideLeft() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            }
+            else {
+                currentIndex = IMAGES.length - 1;
+            }
+            showCurrentIndexImage();
+        }
+        function slideRight() {
+            if (currentIndex < IMAGES.length - 1) {
+                currentIndex++;
+            }
+            else {
+                currentIndex = 0;
+            }
+            showCurrentIndexImage();
+        }
+        function showImage(index) {
+            currentIndex = index;
+            showCurrentIndexImage();
+        }
+        function createGalleryPreview() {
+            const galleryPreviewContainer = document.getElementById("gallery-preview");
+            galleryPreviewContainer.innerHTML = "";
+            for (let i = 0; i < IMAGES.length; i++) {
+                const currentImage = IMAGES[i];
+                galleryPreviewContainer.innerHTML += `<img src='${currentImage.url}' class='preview-img'
+                onclick='showImage(${i})'/>`;
+            }
+        }
+        createGalleryPreview();
+
+   
+   
+    </script>
+</body>
+</html>
