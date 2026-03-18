@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Image-Gallery</title>
+    <style>
+        .main-img {
+            width: 400px;
+            height: 400px;
+            border-radius: 10px;
+        }
+
+        .gallery-container {
+            width: fit-content;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-slide {
+            display: flex;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            cursor: pointer;
+            border: 1px solid black;
+            margin: 5px;
+        }
+
+        .preview-img {
+            height: 100px;
+            width: 100px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .gallery-preview {
+            display: flex;
+            overflow-x: scroll;
+            width: 60%;
+            margin: 0 auto;
+        }
+
+        #title {
+            text-align: center;
+        }
+
+        #description {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align: center; color:rgb(16, 203, 72)">Farming-Gallery</h1><hr/>
+    <div class="gallery-container">
+        <span class="btn-slide btn-left" onclick="slideLeft()">&lt;</span>
+        <img src="farming.png" alt="image1" class="main-img" id="mainImage">
+        <span class=" btn-slide btn-right" onclick="slideRight()">&gt;</span>
+    </div>
+    <h3 id="title">"Farming"</h3>
+    <p id="description">Farming is the practice of growing crops and raising animals for food, raw materials, and other products. It is one of the oldest and most important human activities, providing food for people and supporting the economy.</p>
+    <div class="gallery-preview" id="gallery-preview">
+
+    </div>
